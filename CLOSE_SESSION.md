@@ -1,66 +1,87 @@
 # Close Session Protocol
 
-_Run this at the end of every significant session. It takes five minutes. It's the difference between a system that compounds and one that resets._
+_When the user says "close session" (or any variation like "wrap up", "end session", "let's close"), Claude runs this protocol automatically. No prompting needed beyond the trigger phrase._
 
 ---
 
-## When to Run This
+## Trigger
 
-After any session where:
-- A decision was made or reversed
-- Priorities shifted
-- New information changed the picture
-- Meaningful work was produced
-
-Skip it for quick lookups or minor edits that don't change the project state.
+Any of: "close session", "wrap up", "end session", "let's close", "session end", "close it out"
 
 ---
 
-## The Steps
+## What Claude Does Automatically
 
-### 1. Capture Decisions
-Review what happened this session:
-- **Decided:** What was committed to? Add to the Decisions table in `CLAUDE.md` with date, reasoning, and who.
-- **Rejected:** What was considered and explicitly rejected? Note it so it doesn't come back without new information.
-- **Deferred:** What was pushed to later? Add to Open Questions or a future priority.
+### Step 1 — Review the Session
+Look back through the full conversation and identify:
+- **Decisions made** — what was committed to, with reasoning
+- **Decisions rejected** — what was considered and explicitly ruled out
+- **Decisions deferred** — what was pushed to later
+- **New information** — anything that changes the picture
+- **Action items** — anything that needs to happen next
 
-### 2. Update the Brain
-Open `CLAUDE.md` and update:
-- [ ] Current State — does the phase or status need to change?
-- [ ] What's Active — add or remove items
-- [ ] What's On Hold — move anything that was paused
-- [ ] Priorities — reorder if they shifted
-- [ ] Open Questions — add new ones, check off answered ones
-- [ ] Team table — if anyone new was mentioned or roles clarified
+Present this summary to the user for confirmation before writing anything.
 
-### 3. Update via Cowork
-If you're in Chat or Claude Code, hand the updates to Cowork:
-> "Update CLAUDE.md with the following changes from this session: [list what changed]"
+### Step 2 — Update CLAUDE.md
+Once confirmed, update the brain file:
+- Add new entries to the **Decisions table** (date, decision, reasoning, who)
+- Update **Current State** if the phase or status changed
+- Update **What's Active** and **What's On Hold**
+- Reorder **Priorities** if they shifted
+- Add new **Open Questions**, check off any that were answered
+- Update **Constraints** if new ones surfaced
+- Set **Last updated** to today's date
 
-Cowork will update the files and confirm what it wrote.
+### Step 3 — Verify Consistency
+Run a self-check:
+- Do the priorities still make sense together?
+- Are there contradictions between any decisions?
+- Does the current state accurately reflect where things are?
+- Are any context files now stale or in conflict?
 
-### 4. Verify Consistency
-Quick check:
-- [ ] Do the priorities in `CLAUDE.md` still make sense together?
-- [ ] Are there any contradictions between decisions?
-- [ ] Is the "Last updated" date current?
+Flag anything that looks off. Fix it or ask the user.
 
-### 5. Sync for Team
-If working in a shared repo:
+### Step 4 — Show the Diff
+Show the user exactly what changed in CLAUDE.md — before and after — so they can see and approve the updates.
+
+### Step 5 — Prompt the Push
+Tell the user to push to the team repo:
+
 ```
-git add -A
-git commit -m "brain update: [brief description of what changed]"
-git push
+cd ~/Documents/tonic-brain && git add -A && git commit -m "brain update: [summary]" && git push
 ```
 
-If working solo, skip this step — your local files are the source of truth.
+Provide the actual commit message pre-written based on what changed, so they can just paste it.
 
 ---
 
-## For Chat Projects
+## When to Skip
 
-If context files changed significantly, re-upload the updated versions to your Claude.ai Project so future Chat conversations start with current context.
+If the session was a quick lookup or minor edit that didn't change any project state, Claude should say so:
+
+> "Nothing to close out — no decisions or state changes this session."
 
 ---
 
-_The protocol is the continuity. Skip it and the system degrades. Run it and the system compounds._
+## Example
+
+**User:** "close session"
+
+**Claude:**
+> Here's what happened this session:
+>
+> **Decided:** Prioritize offline mode for order state management over multi-location inheritance. Reasoning: operators are hitting real failures during service when connectivity drops.
+>
+> **Deferred:** Multi-location config inheritance — moved to Q3 backlog.
+>
+> **New open question:** What's the fallback UX when sync fails after reconnect?
+>
+> Want me to update CLAUDE.md with this?
+
+**User:** "yes"
+
+**Claude:** _(updates the file, shows the diff, gives the git command with a pre-written commit message)_
+
+---
+
+_The user says two words. Claude does the rest. That's the point._

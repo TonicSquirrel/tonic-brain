@@ -14,6 +14,9 @@ All context files live here. Cowork reads from and writes to this folder as the 
 
 ## Standard Operating Procedures
 
+### Close Session (Automated)
+When the user says "close session" (or any variation like "wrap up", "end session", "let's close"), run the full protocol in `CLOSE_SESSION.md` automatically. Review the session, summarize decisions, update CLAUDE.md, show the diff, and give the user a ready-to-paste git push command. See `CLOSE_SESSION.md` for the complete steps.
+
 ### After a Chat Strategy Session
 1. Ask what was decided, deferred, or rejected
 2. Update `CLAUDE.md` — decisions table, priorities, current state
