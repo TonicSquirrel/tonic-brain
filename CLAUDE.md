@@ -106,6 +106,17 @@ Fill obvious gaps from the feature analysis (anything marked "No" that is table 
 
 ---
 
+## Skills & Tooling
+
+### Story Writing — MANDATORY
+**Always use the `tonic-story-writer` skill** for any Tonic story, epic, or JIRA artifact creation. This is the only authorized skill for Tonic product artifacts. It enforces the correct templates, checks the feature analysis, validates reporters, and outputs JIRA-ready format.
+
+Location: `.claude/skills/tonic-story-writer/`
+
+Other story-related skills (e.g., `user-story`, `user-story-splitting`, `epic-breakdown-advisor`) may be used as **reference frameworks only** — for thinking about splitting patterns, mapping techniques, or breakdown strategies. But the final artifact must always be produced through `tonic-story-writer` using Tonic templates and grounded in the feature analysis.
+
+---
+
 ## Related Context Files
 
 - `CHARACTER.md` — Cody's personal working dynamic with Claude
